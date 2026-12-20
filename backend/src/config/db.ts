@@ -19,12 +19,12 @@ export const pool = mysql.createPool({
 });
 
 const DEFAULT_BOOK_META: Array<[string, string, string]> = [
-  ['BK-001', '/covers/bk-001.svg', 'Panduan komprehensif perancangan algoritma, analisis kompleksitas waktu, rekursi, pohon, serta struktur data graf.'],
-  ['BK-002', '/covers/bk-002.svg', 'Kisah inspiratif sepuluh anak Belitung yang menyalakan harapan melalui persahabatan, ketekunan, dan kecintaan pada ilmu.'],
-  ['BK-003', '/covers/bk-003.svg', 'Kumpulan prinsip praktis menulis kode sumber yang bersih, mudah dibaca, terstruktur, dan aman dipelihara.'],
-  ['BK-004', '/covers/bk-004.svg', 'Roman sejarah klasik Nusantara awal abad ke-20 mengenai martabat manusia dan kesadaran kebangsaan.'],
-  ['BK-005', '/covers/bk-005.svg', 'Referensi utama mekanika, termodinamika, gelombang, dan elektromagnetisme beserta contoh soal konseptual.'],
-  ['BK-006', '/covers/bk-006.svg', 'Ulasan kronologis perkembangan kerajaan maritim Nusantara hingga terbentuknya Indonesia modern.'],
+  ['BK-001', '/uploads/covers/bk-001.jpg', 'Buku ini merupakan penggabungan dari dua buah buku terdahulu: Algoritma dan Pemrograman dalam Bahasa Pascal dan C (Buku 1) dan Buku 2 agar materi algoritma dan struktur data tersusun utuh dalam satu jilid.'],
+  ['BK-002', '/uploads/covers/bk-002.jpg', 'Laskar Pelangi adalah ramuan pengalaman dan imajinasi yang menarik, yang menjawab inti pertanyaan kita tentang hubungan-hubungan antara gagasan sederhana, kendala, dan kualitas pendidikan.'],
+  ['BK-003', '/uploads/covers/bk-003.jpg', 'You are reading this book for two reasons. First, you are a programmer. Second, you want to be a better programmer. Good. We need better programmers.'],
+  ['BK-004', '/uploads/covers/bk-004.jpg', 'Bumi Manusia adalah buku pertama dari Tetralogi Buru karya Pramoedya Ananta Toer yang pertama kali diterbitkan oleh Hasta Mitra pada tahun 1980.'],
+  ['BK-005', '/uploads/covers/bk-005.jpg', 'Renowned for its interactive focus on conceptual understanding, its superlative problem-solving instruction, and emphasis on reasoning skills, Fundamentals of Physics is an industry-leading resource in physics teaching.'],
+  ['BK-006', '/uploads/covers/bk-006.jpg', 'Recognized as the standard general account of Indonesia, M.C. Ricklefs traces Indonesia\'s political, social, and religious history from the emergence of Islamic states around 1200 through the Dutch colonial era, National Revolution, and Reformasi.'],
 ];
 
 /**
@@ -46,7 +46,10 @@ export async function ensureBooksMetadataColumns(): Promise<void> {
   for (const [code, cover, desc] of DEFAULT_BOOK_META) {
     await pool.execute(
       `UPDATE books
-       SET cover_url = COALESCE(cover_url, ?),
+       SET cover_url = CASE
+             WHEN cover_url IS NULL OR cover_url LIKE '/covers/bk-00%.svg' THEN ?
+             ELSE cover_url
+           END,
            description = COALESCE(description, ?)
        WHERE book_code = ?`,
       [cover, desc, code]
