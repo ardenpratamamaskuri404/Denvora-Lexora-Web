@@ -7,7 +7,7 @@
 ## 1. Kebutuhan & Lingkungan Uji Coba (Offline Localhost)
 
 * **Sistem Operasi / Runtime:** Windows, Node.js + npm, Laragon MySQL `127.0.0.1:3306` (`db_denvora_lexora`), Mailpit SMTP `127.0.0.1:1025` / Web `http://127.0.0.1:8025`.
-* **Data Uji Awal & Koleksi:** 5 pengguna seed (`admin`, `petugas1`, `siswa1`, `siswa2`, `siswa_nonaktif`), 4 kategori buku, **30 judul buku aktif** (6 koleksi seed inti + 24 buku hasil scraping lokal dengan 29 cover tersimpan lokal & 30 deskripsi lengkap, termasuk `BK-005` bersaldo stok `0`), dan 3 transaksi contoh (aktif tepat waktu, terlambat, serta dikembalikan).
+* **Data Uji Awal & Koleksi:** 5 pengguna seed (`admin`, `petugas1`, `siswa1`, `siswa2`, `siswa_nonaktif`), 4 kategori buku, **29 judul buku aktif** (6 koleksi inti + 23 buku hasil scraping resmi Open Library dengan **29/29 sampul resmi lokal (`.jpg`)** dan 29 deskripsi resmi lengkap, termasuk `BK-005` bersaldo stok `0`), dan 3 transaksi contoh (aktif tepat waktu, terlambat, serta dikembalikan).
 
 ---
 
@@ -38,8 +38,8 @@
    * Frontend `npx tsc --noEmit` & `npm run lint` (`eslint`): **0 error, 0 warning**.
    * Batas ukuran file `<= 300` baris/file: **`LINE_LIMIT_300_OK`**.
    * Generator Dokumentasi `npm run docs:generate`: **`GENERATED_DOCS_OK modules=103 symbols=281`**.
-3. **Verifikasi Katalog & Scraper (`npm run seed:scrape -- --all --limit=5 --apply`):**
-   * Menghasilkan `24` buku tambahan dari Open Library API ke [`seed_books_scraped.sql`](../../database/seed_books_scraped.sql) → total **`30` buku**, **`29` cover lokal**, **`30` deskripsi** aktif di `db_denvora_lexora`.
+3. **Verifikasi Katalog & Scraper (`npm run seed:scrape -- --all --limit=3 --apply`):**
+   * Menghasilkan `23` buku tambahan dari Open Library API ke [`seed_books_scraped.sql`](../../database/seed_books_scraped.sql) → total **`29` buku**, **`29` sampul resmi lokal (`.jpg`)**, **`29` deskripsi resmi** aktif di `db_denvora_lexora`.
 4. **Verifikasi Rute & Antarmuka Browser (`http://localhost:3000`):**
    * Rute `/`, `/login`, `/register`, `/otp`, `/siswa`, `/petugas`, `/admin`, `/splash/logo-mark.png`, dan API Docs `http://localhost:5000/api-docs/` merespons **HTTP `200`**, dengan verifikasi UI browser untuk login Petugas & Siswa, sidebar lipat, notifikasi live, grafik Recharts animasi, modal detail cover & sinopsis, serta halaman Pengaturan Akun.
 

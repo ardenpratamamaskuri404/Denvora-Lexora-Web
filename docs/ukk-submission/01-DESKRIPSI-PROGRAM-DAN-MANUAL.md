@@ -81,7 +81,7 @@ Dokumentasi interaktif lokal tersedia saat backend berjalan di `http://localhost
 
 ### 1. Persiapan & Menjalankan Sistem Lokal (Laragon / Offline)
 1. Nyalakan **MySQL** (port `3306`) dan **Mailpit** (`SMTP 1025`, Web UI `http://127.0.0.1:8025`) di Laragon / lokal.
-2. Impor berkas [`database/schema.sql`](../../database/schema.sql) ke MySQL untuk membentuk database `db_denvora_lexora` beserta data awal (dan opsional [`database/seed_books_scraped.sql`](../../database/seed_books_scraped.sql) untuk menambahkan 24 koleksi buku nyata hasil scraping beserta cover lokal).
+2. Impor berkas [`database/schema.sql`](../../database/schema.sql) ke MySQL untuk membentuk database `db_denvora_lexora` beserta data awal (dan opsional [`database/seed_books_scraped.sql`](../../database/seed_books_scraped.sql) untuk menambahkan 23 koleksi buku nyata hasil scraping Open Library beserta sampul resmi lokal).
 3. Jalankan Backend API:
    ```bash
    cd backend && npm run dev

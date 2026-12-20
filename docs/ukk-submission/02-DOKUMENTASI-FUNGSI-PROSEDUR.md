@@ -1,7 +1,7 @@
 # Dokumentasi Modul, Fungsi & Prosedur (Hasil Generate)
 
 > **Sumber:** Dihasilkan otomatis secara offline oleh [`backend/scripts/generate-code-docs.ts`](../../backend/scripts/generate-code-docs.ts) (`npm run docs:generate`)
-> **Waktu Generate:** 2026-11-28 02:31:27 | **Total Modul:** 103 | **Total Simbol Terekspor:** 281
+> **Waktu Generate:** 2026-12-20 16:54:23 | **Total Modul:** 103 | **Total Simbol Terekspor:** 281
 > **Versi HTML Interaktif Offline:** [`generated-code-docs/index.html`](./generated-code-docs/index.html)
 
 ---
@@ -16,7 +16,7 @@ Konfigurasi aplikasi Express (TypeScript), CORS, Swagger UI offline, dan mountin
 | :---: | :---: | :--- | :--- |
 | 21 | `const` | `app` | Ekspor const app. |
 
-### `config/db` — [`backend/src/config/db.ts`](../../backend/src/config/db.ts) (84 baris)
+### `config/db` — [`backend/src/config/db.ts`](../../backend/src/config/db.ts) (87 baris)
 
 Konfigurasi connection pool MySQL menggunakan mysql2/promise.
 
@@ -24,7 +24,7 @@ Konfigurasi connection pool MySQL menggunakan mysql2/promise.
 | :---: | :---: | :--- | :--- |
 | 9 | `const` | `pool` | Ekspor const pool. |
 | 33 | `function` | `ensureBooksMetadataColumns` | Memastikan kolom tambahan buku (`description`, `cover_url`) tersedia pada skema DB aktif. |
-| 75 | `function` | `checkConnection` | Menguji koneksi ke database MySQL. @returns True jika koneksi aktif. |
+| 78 | `function` | `checkConnection` | Menguji koneksi ke database MySQL. @returns True jika koneksi aktif. |
 
 ### `config/env` — [`backend/src/config/env.ts`](../../backend/src/config/env.ts) (30 baris)
 
